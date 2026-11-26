@@ -11,7 +11,8 @@ namespace DnevnikPitaniya
     public partial class MainWindow : Window
     {
         private ListCollectionView? productView;
-        private const decimal DailyCalorieNorm = 1900m;
+        private UserProfile profile = new();
+        private readonly DiaryStore store = new();
 
         // Общий каталог продуктов для главного окна и каталога
         private readonly ObservableCollection<ProductInfo> products =
@@ -45,10 +46,48 @@ namespace DnevnikPitaniya
             ProductCombo.SelectedIndex = 0;
 
             UpdateSummary();
+            Loaded += LoadData;
+            IsEnabled = false;
         }
 
+        private async void LoadData(object sender, RoutedEventArgs e)
+        {
+            try
+            {
+                var data = await store.LoadAsync(products.ToList());
+                profile = data.Profile;
+                products.Clear();
+                foreach (var product in data.Products) products.Add(product);
+                diaryEntries.Clear();
+                foreach (var entry in data.Entries) diaryEntries.Add(entry);
+                ProductCombo.SelectedIndex = products.Count > 0 ? 0 : -1;
+                UpdateSummary();
+                IsEnabled = true;
+            }
+            catch (Exception ex)
+            {
+                MessageBox.Show(this,
+                    "Не удалось подключиться к локальной базе данных. Проверьте SQL Server LocalDB " +
+                    "и строку подключения в database.json. Данные не изменены.\n\n" + ex.Message,
+                    "База данных недоступна", MessageBoxButton.OK, MessageBoxImage.Error);
+                Close();
+            }
+        }
+
+        private async Task<bool> PersistAsync(Func<Task> action)
+        {
+            IsEnabled = false;
+            try { await action(); return true; }
+            catch (Exception ex)
+            {
+                MessageBox.Show(this, "Не удалось сохранить данные.\n\n" + ex.Message,
+                    "Ошибка сохранения", MessageBoxButton.OK, MessageBoxImage.Error);
+                return false;
+            }
+            finally { IsEnabled = true; }
+        }
         // Добавление продукта в дневник
-        private void AddProduct_Click(object sender, RoutedEventArgs e)
+        private async void AddProduct_Click(object sender, RoutedEventArgs e)
         {
             ProductInfo? product = ProductCombo.SelectedItem as ProductInfo;
 
@@ -100,6 +139,8 @@ namespace DnevnikPitaniya
                 Carbs = product.Carbs * factor
             };
 
+            entry.UserProfileId = profile.Id;
+            if (!await PersistAsync(() => store.SaveEntryAsync(entry))) return;
             diaryEntries.Add(entry);
 
             MassTextBox.Clear();
@@ -115,23 +156,30 @@ namespace DnevnikPitaniya
             decimal protein = diaryEntries.Sum(entry => entry.Protein);
             decimal fat = diaryEntries.Sum(entry => entry.Fat);
             decimal carbs = diaryEntries.Sum(entry => entry.Carbs);
-            decimal remaining = DailyCalorieNorm - calories;
+            decimal remaining = profile.Calories - calories;
 
+            ProfileNameText.Text = profile.Name;
+            ProfileInitialText.Text = profile.Name[..1].ToUpper();
+            ProfileGoalText.Text = profile.GoalText;
+            NormText.Text = $"{profile.Calories:0} ккал";
+            ProteinBar.Maximum = (double)profile.Protein;
+            FatBar.Maximum = (double)profile.Fat;
+            CarbsBar.Maximum = (double)profile.Carbs;
             EatenText.Text = calories.ToString("0") + " ккал";
             RemainingText.Text = remaining.ToString("0") + " ккал";
 
             ProteinText.Text =
-                "Белки: " + protein.ToString("0.0") + " / 100 г";
+                "Белки: " + protein.ToString("0.0") + $" / {profile.Protein:0.#} г";
 
             FatText.Text =
-                "Жиры: " + fat.ToString("0.0") + " / 70 г";
+                "Жиры: " + fat.ToString("0.0") + $" / {profile.Fat:0.#} г";
 
             CarbsText.Text =
-                "Углеводы: " + carbs.ToString("0.0") + " / 200 г";
+                "Углеводы: " + carbs.ToString("0.0") + $" / {profile.Carbs:0.#} г";
 
-            ProteinBar.Value = Math.Min((double)protein, 100);
-            FatBar.Value = Math.Min((double)fat, 70);
-            CarbsBar.Value = Math.Min((double)carbs, 200);
+            ProteinBar.Value = Math.Min((double)protein, (double)profile.Protein);
+            FatBar.Value = Math.Min((double)fat, (double)profile.Fat);
+            CarbsBar.Value = Math.Min((double)carbs, (double)profile.Carbs);
         }
 
         private void ProductSearch_TextChanged(object sender, TextChangedEventArgs e)
@@ -145,7 +193,7 @@ namespace DnevnikPitaniya
         // Открытие каталога продуктов
         private void Products_Click(object sender, RoutedEventArgs e)
         {
-            var window = new ProductsWindow(products)
+            var window = new ProductsWindow(products, store)
             {
                 Owner = this
             };
@@ -172,9 +220,16 @@ namespace DnevnikPitaniya
             MessageBox.Show("Раздел «Статистика» будет создан следующим этапом.");
         }
 
-        private void Profile_Click(object sender, RoutedEventArgs e)
+        private async void Profile_Click(object sender, RoutedEventArgs e)
         {
-            MessageBox.Show("Раздел «Профиль» будет создан следующим этапом.");
+            var window = new ProfileWindow(profile) { Owner = this };
+            if (window.ShowDialog() == true && window.SavedProfile is { } saved)
+            {
+                saved.Id = profile.Id;
+                if (!await PersistAsync(() => store.SaveProfileAsync(saved))) return;
+                profile = saved;
+                UpdateSummary();
+            }
         }
 
         private void About_Click(object sender, RoutedEventArgs e)
@@ -187,4 +242,6 @@ namespace DnevnikPitaniya
         }
     }
 }
+
+
 

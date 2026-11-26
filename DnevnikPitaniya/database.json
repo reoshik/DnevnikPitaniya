@@ -1,0 +1,3 @@
+{
+  "ConnectionString": "Server=(localdb)\\MSSQLLocalDB;Database=DnevnikPitaniya;Trusted_Connection=True;TrustServerCertificate=True;Connect Timeout=5"
+}

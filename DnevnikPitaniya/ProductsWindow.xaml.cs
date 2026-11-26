@@ -16,12 +16,14 @@ namespace DnevnikPitaniya
 
         private ProductInfo? editingProduct;
         private bool isReady;
+        private readonly DiaryStore store;
 
-        public ProductsWindow(ObservableCollection<ProductInfo> products)
+        public ProductsWindow(ObservableCollection<ProductInfo> products, DiaryStore store)
         {
             InitializeComponent();
 
             this.products = products;
+            this.store = store;
 
             // поиск не меняет список продуктов в главном окне.
             productsView = new ListCollectionView(products);
@@ -156,6 +158,10 @@ namespace DnevnikPitaniya
             var updatedProduct = new ProductInfo(
                 name, calories, protein, fat, carbs) { Brand = BrandBox.Text.Trim(), PhotoUrl = string.IsNullOrWhiteSpace(PhotoUrlBox.Text) ? null : PhotoUrlBox.Text.Trim() };
 
+            updatedProduct.Id = editingProduct?.Id ?? 0;
+            try { store.SaveProduct(updatedProduct, isNew); }
+            catch (Exception ex) { ShowError("Не удалось сохранить продукт: " + ex.Message); return; }
+
             if (isNew)
             {
                 products.Add(updatedProduct);
@@ -200,6 +206,8 @@ namespace DnevnikPitaniya
             if (result != MessageBoxResult.Yes)
                 return;
 
+            try { store.DeleteProduct(product); }
+            catch (Exception ex) { ShowError("Не удалось удалить продукт: " + ex.Message); return; }
             products.Remove(product);
 
             productsView.Refresh();
@@ -275,4 +283,5 @@ namespace DnevnikPitaniya
         }
     }
 }
+
 

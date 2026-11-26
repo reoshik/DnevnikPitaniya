@@ -1,8 +1,10 @@
 namespace DnevnikPitaniya;
 
 // Запись о съеденном продукте
-    public class DiaryEntry
-    {
+    public class DiaryEntry {
+    public int Id { get; set; }
+    public DateTime Date { get; set; } = DateTime.Today;
+    public int UserProfileId { get; set; }
         public string Meal { get; set; } = "";
         public string Product { get; set; } = "";
         public decimal Mass { get; set; }
@@ -30,3 +32,4 @@ namespace DnevnikPitaniya;
             }
         }
     }
+

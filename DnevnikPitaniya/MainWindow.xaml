@@ -137,7 +137,7 @@
                                 CornerRadius="20"
                                 Width="40" Height="40"
                                 Margin="0,0,12,0">
-                            <TextBlock Text="Я"
+                            <TextBlock x:Name="ProfileInitialText" Text="П"
                                        FontSize="16"
                                        FontWeight="SemiBold"
                                        HorizontalAlignment="Center"
@@ -145,9 +145,9 @@
                         </Border>
 
                         <StackPanel VerticalAlignment="Center">
-                            <TextBlock Text="Яна"
+                            <TextBlock x:Name="ProfileNameText" Text="Пользователь"
                                        FontWeight="SemiBold"/>
-                            <TextBlock Text="Контроль питания"
+                            <TextBlock x:Name="ProfileGoalText" Text="Поддержание веса"
                                        Style="{StaticResource MainWindow_Muted}"
                                        Margin="0,3,0,0"/>
                         </StackPanel>
@@ -207,7 +207,7 @@
                             <StackPanel>
                                 <TextBlock Text="Дневная норма"
                                            Foreground="#727B75"/>
-                                <TextBlock Text="1900 ккал"
+                                <TextBlock x:Name="NormText" Text="1900 ккал"
                                            FontSize="30"
                                            FontWeight="SemiBold"
                                            Margin="0,18,0,10"/>
@@ -451,4 +451,5 @@
         </Grid>
     </Grid>
 </Window>
+
 
