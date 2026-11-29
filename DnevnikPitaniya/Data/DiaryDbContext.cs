@@ -10,6 +10,7 @@ public sealed class DiaryDbContext : DbContext
     public DbSet<ProductInfo> Products => Set<ProductInfo>();
     public DbSet<DiaryEntry> Entries => Set<DiaryEntry>();
 
+    public DbSet<WeightMeasurement> Measurements => Set<WeightMeasurement>();
     protected override void OnConfiguring(DbContextOptionsBuilder options)
     {
         using var settings = JsonDocument.Parse(File.ReadAllText(
@@ -25,6 +26,9 @@ public sealed class DiaryDbContext : DbContext
         model.Entity<DiaryEntry>().HasOne<UserProfile>().WithMany()
             .HasForeignKey(e => e.UserProfileId).OnDelete(DeleteBehavior.Cascade);
         model.Entity<DiaryEntry>().HasIndex(e => new { e.UserProfileId, e.Date });
+        model.Entity<WeightMeasurement>().HasOne<UserProfile>().WithMany()
+            .HasForeignKey(e => e.UserProfileId).OnDelete(DeleteBehavior.Cascade);
+        model.Entity<WeightMeasurement>().HasIndex(e => new { e.UserProfileId, e.Date }).IsUnique();
         foreach (var entity in model.Model.GetEntityTypes())
             foreach (var property in entity.GetProperties())
                 if (property.ClrType == typeof(decimal) || property.ClrType == typeof(decimal?))
@@ -34,3 +38,4 @@ public sealed class DiaryDbContext : DbContext
                 }
     }
 }
+

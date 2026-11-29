@@ -174,7 +174,7 @@
                                 CornerRadius="20"
                                 Padding="24">
                             <StackPanel>
-                                <TextBlock Text="Осталось на сегодня"
+                                <TextBlock Text="Осталось на день"
                                            Foreground="#43552C"/>
                                 <TextBlock x:Name="RemainingText"
                                            Text="1900 ккал"
@@ -197,7 +197,7 @@
                                            FontSize="30"
                                            FontWeight="SemiBold"
                                            Margin="0,18,0,10"/>
-                                <TextBlock Text="За сегодняшний день"
+                                <TextBlock Text="За выбранный день"
                                            Style="{StaticResource MainWindow_Muted}"/>
                             </StackPanel>
                         </Border>
@@ -280,13 +280,9 @@
                                                FontSize="19"
                                                FontWeight="SemiBold"/>
 
-                                    <Border Grid.Column="1"
-                                            Background="#F2F4F0"
-                                            CornerRadius="8"
-                                            Padding="10,5">
-                                        <TextBlock Text="Сегодня"
-                                                   FontSize="12"/>
-                                    </Border>
+                                    <DatePicker x:Name="DiaryDatePicker" Grid.Column="1"
+            SelectedDateChanged="DiaryDate_Changed" Width="145"
+            ToolTip="Дата дневника"/>
                                 </Grid>
 
                                 <ListBox x:Name="DiaryList"
@@ -295,7 +291,17 @@
                                          Background="Transparent"
                                          ScrollViewer.HorizontalScrollBarVisibility="Disabled">
 
-                                    <ListBox.Style>
+                                    <ListBox.GroupStyle>
+ <GroupStyle>
+  <GroupStyle.HeaderTemplate>
+   <DataTemplate>
+    <TextBlock Text="{Binding Name}" FontSize="17" FontWeight="SemiBold"
+               Foreground="#55752C" Margin="0,16,0,8"/>
+   </DataTemplate>
+  </GroupStyle.HeaderTemplate>
+ </GroupStyle>
+</ListBox.GroupStyle>
+<ListBox.Style>
                                         <Style TargetType="ListBox">
                                             <Style.Triggers>
                                                 <Trigger Property="HasItems" Value="False">
@@ -312,7 +318,7 @@
                                                                                    Foreground="#8A9B78"
                                                                                    HorizontalAlignment="Center"
                                                                                    Margin="0,0,0,20"/>
-                                                                        <TextBlock Text="Что сегодня на тарелке?"
+                                                                        <TextBlock Text="За этот день записей нет"
                                                                                    FontSize="18"
                                                                                    FontWeight="SemiBold"
                                                                                    TextAlignment="Center"/>
@@ -373,6 +379,10 @@
                                         </DataTemplate>
                                     </ListBox.ItemTemplate>
                                 </ListBox>
+<WrapPanel Margin="0,12,0,0">
+ <Button Content="Изменить массу" Padding="12,8" Margin="0,0,8,8" Click="EditEntry_Click"/>
+ <Button Content="Удалить запись" Padding="12,8" Margin="0,0,0,8" Click="DeleteEntry_Click"/>
+</WrapPanel>
                             </StackPanel>
                         </Border>
 
@@ -451,5 +461,7 @@
         </Grid>
     </Grid>
 </Window>
+
+
 
 

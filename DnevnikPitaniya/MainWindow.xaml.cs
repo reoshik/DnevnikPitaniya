@@ -11,6 +11,8 @@ namespace DnevnikPitaniya
     public partial class MainWindow : Window
     {
         private ListCollectionView? productView;
+        private bool diaryReady;
+        private DateTime selectedDate = DateTime.Today;
         private UserProfile profile = new();
         private readonly DiaryStore store = new();
 
@@ -25,7 +27,11 @@ namespace DnevnikPitaniya
         {
             InitializeComponent();
 
-            DiaryList.ItemsSource = diaryEntries;
+            var diaryView = new ListCollectionView(diaryEntries);
+            diaryView.GroupDescriptions.Add(new PropertyGroupDescription(nameof(DiaryEntry.Meal)));
+            diaryView.CustomSort = new MealComparer();
+            DiaryList.ItemsSource = diaryView;
+            DiaryDatePicker.SelectedDate = selectedDate;
 
             // Начальный список продуктов
             products.Add(new ProductInfo("Овсяная каша", 68m, 2.4m, 1.4m, 12m));
@@ -62,6 +68,7 @@ namespace DnevnikPitaniya
                 foreach (var entry in data.Entries) diaryEntries.Add(entry);
                 ProductCombo.SelectedIndex = products.Count > 0 ? 0 : -1;
                 UpdateSummary();
+                diaryReady = true;
                 IsEnabled = true;
             }
             catch (Exception ex)
@@ -139,6 +146,7 @@ namespace DnevnikPitaniya
                 Carbs = product.Carbs * factor
             };
 
+            entry.Date = selectedDate;
             entry.UserProfileId = profile.Id;
             if (!await PersistAsync(() => store.SaveEntryAsync(entry))) return;
             diaryEntries.Add(entry);
@@ -182,6 +190,108 @@ namespace DnevnikPitaniya
             CarbsBar.Value = Math.Min((double)carbs, (double)profile.Carbs);
         }
 
+        private sealed class MealComparer : System.Collections.IComparer
+        {
+            public int Compare(object? x, object? y)
+            {
+                if (x is not DiaryEntry a || y is not DiaryEntry b) return 0;
+                string[] meals = ["Завтрак", "Обед", "Ужин", "Перекус"];
+                int order = Array.IndexOf(meals, a.Meal).CompareTo(Array.IndexOf(meals, b.Meal));
+                return order != 0 ? order : a.Id.CompareTo(b.Id);
+            }
+        }
+
+        private async void DiaryDate_Changed(object sender, SelectionChangedEventArgs e)
+        {
+            if (!diaryReady) return;
+            if (DiaryDatePicker.SelectedDate is not DateTime date)
+            {
+                DiaryDatePicker.SelectedDate = selectedDate;
+                return;
+            }
+            date = date.Date;
+            if (date == selectedDate) return;
+            IsEnabled = false;
+            try
+            {
+                var entries = await store.LoadEntriesAsync(profile.Id, date);
+                selectedDate = date;
+                diaryEntries.Clear();
+                foreach (var entry in entries) diaryEntries.Add(entry);
+                MessageText.Text = "";
+                UpdateSummary();
+            }
+            catch (Exception ex)
+            {
+                diaryReady = false;
+                DiaryDatePicker.SelectedDate = selectedDate;
+                diaryReady = true;
+                MessageBox.Show(this, "Не удалось загрузить дневник.\n" + ex.Message);
+            }
+            finally { IsEnabled = true; }
+        }
+
+        private async void DeleteEntry_Click(object sender, RoutedEventArgs e)
+        {
+            if (DiaryList.SelectedItem is not DiaryEntry entry)
+            {
+                MessageText.Text = "Выберите запись в дневнике.";
+                return;
+            }
+            if (MessageBox.Show(this, $"Удалить «{entry.Product}» из дневника?",
+                "Удаление записи", MessageBoxButton.YesNo, MessageBoxImage.Question,
+                MessageBoxResult.No) != MessageBoxResult.Yes) return;
+            if (!await PersistAsync(() => store.DeleteEntryAsync(entry))) return;
+            diaryEntries.Remove(entry);
+            UpdateSummary();
+        }
+
+        private async void EditEntry_Click(object sender, RoutedEventArgs e)
+        {
+            if (DiaryList.SelectedItem is not DiaryEntry entry)
+            {
+                MessageText.Text = "Выберите запись в дневнике.";
+                return;
+            }
+            var input = new TextBox { Text = entry.Mass.ToString(), Margin = new Thickness(0, 12, 0, 12) };
+            var error = new TextBlock { TextWrapping = TextWrapping.Wrap, Foreground = System.Windows.Media.Brushes.Firebrick };
+            var save = new Button { Content = "Сохранить", Padding = new Thickness(14, 8, 14, 8), IsDefault = true };
+            var cancel = new Button { Content = "Отмена", Padding = new Thickness(14, 8, 14, 8), Margin = new Thickness(0, 8, 0, 0), IsCancel = true };
+            var panel = new StackPanel { Margin = new Thickness(24) };
+            panel.Children.Add(new TextBlock { Text = entry.Product + " — масса, г", TextWrapping = TextWrapping.Wrap });
+            panel.Children.Add(input);
+            panel.Children.Add(error);
+            panel.Children.Add(save);
+            panel.Children.Add(cancel);
+            var dialog = new Window { Title = "Изменить массу", Owner = this,
+                Content = panel, Width = 360, SizeToContent = SizeToContent.Height,
+                ResizeMode = ResizeMode.NoResize, WindowStartupLocation = WindowStartupLocation.CenterOwner };
+            decimal mass = entry.Mass;
+            save.Click += (_, _) =>
+            {
+                if (!decimal.TryParse(input.Text.Trim().Replace(',', '.'), NumberStyles.AllowDecimalPoint,
+                    CultureInfo.InvariantCulture, out mass) || mass <= 0 || mass > 100000)
+                {
+                    error.Text = "Введите массу больше 0 и не более 100 000 г.";
+                    return;
+                }
+                dialog.DialogResult = true;
+            };
+            if (dialog.ShowDialog() != true) return;
+            if (entry.Mass <= 0) { MessageText.Text = "Нельзя пересчитать запись с нулевой массой."; return; }
+            decimal factor = mass / entry.Mass;
+            var updated = new DiaryEntry
+            {
+                Id = entry.Id, UserProfileId = entry.UserProfileId, Date = entry.Date,
+                Meal = entry.Meal, Product = entry.Product, Mass = mass,
+                Calories = entry.Calories * factor, Protein = entry.Protein * factor,
+                Fat = entry.Fat * factor, Carbs = entry.Carbs * factor
+            };
+            if (!await PersistAsync(() => store.UpdateEntryAsync(updated))) return;
+            diaryEntries[diaryEntries.IndexOf(entry)] = updated;
+            DiaryList.SelectedItem = updated;
+            UpdateSummary();
+        }
         private void ProductSearch_TextChanged(object sender, TextChangedEventArgs e)
         {
             if (productView == null) return;
@@ -212,7 +322,7 @@ namespace DnevnikPitaniya
 
         private void Weight_Click(object sender, RoutedEventArgs e)
         {
-            MessageBox.Show("Раздел «История веса» будет создан следующим этапом.");
+            new WeightWindow(profile.Id) { Owner = this }.ShowDialog();
         }
 
         private void Statistics_Click(object sender, RoutedEventArgs e)
@@ -242,6 +352,9 @@ namespace DnevnikPitaniya
         }
     }
 }
+
+
+
 
 
 

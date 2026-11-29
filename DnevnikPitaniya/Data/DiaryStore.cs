@@ -24,6 +24,29 @@ public sealed class DiaryStore
                 .Where(e => e.UserProfileId == profile.Id && e.Date == today).ToListAsync());
     }
 
+    public async Task<List<DiaryEntry>> LoadEntriesAsync(int profileId, DateTime date)
+    {
+        using var db = new DiaryDbContext();
+        DateTime start = date.Date, end = start.AddDays(1);
+        return await db.Entries.AsNoTracking()
+            .Where(e => e.UserProfileId == profileId && e.Date >= start && e.Date < end)
+            .OrderBy(e => e.Id).ToListAsync();
+    }
+
+    public async Task UpdateEntryAsync(DiaryEntry entry)
+    {
+        using var db = new DiaryDbContext();
+        db.Entries.Update(entry);
+        await db.SaveChangesAsync();
+    }
+
+    public async Task DeleteEntryAsync(DiaryEntry entry)
+    {
+        using var db = new DiaryDbContext();
+        db.Entries.Remove(entry);
+        await db.SaveChangesAsync();
+    }
+
     public async Task SaveProfileAsync(UserProfile profile)
     {
         using var db = new DiaryDbContext();
@@ -53,3 +76,4 @@ public sealed class DiaryStore
         db.SaveChanges();
     }
 }
+
