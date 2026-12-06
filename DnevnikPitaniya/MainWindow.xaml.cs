@@ -327,7 +327,7 @@ namespace DnevnikPitaniya
 
         private void Statistics_Click(object sender, RoutedEventArgs e)
         {
-            MessageBox.Show("Раздел «Статистика» будет создан следующим этапом.");
+            new StatisticsWindow(profile.Id) { Owner = this }.ShowDialog();
         }
 
         private async void Profile_Click(object sender, RoutedEventArgs e)
@@ -352,6 +352,7 @@ namespace DnevnikPitaniya
         }
     }
 }
+
 
 
 
