@@ -10,7 +10,7 @@
         </Style>
 
         <Style x:Key="MainWindow_Muted" TargetType="TextBlock">
-            <Setter Property="Foreground" Value="#727B75"/>
+            <Setter Property="Foreground" Value="#80768D"/>
             <Setter Property="FontSize" Value="12"/>
         </Style>
 
@@ -27,8 +27,8 @@
         </Style>
 
         <Style x:Key="MainWindow_ButtonBase" TargetType="Button">
-            <Setter Property="Background" Value="#D5F478"/>
-            <Setter Property="Foreground" Value="#202720"/>
+            <Setter Property="Background" Value="#DFD0F5"/>
+            <Setter Property="Foreground" Value="#332D40"/>
             <Setter Property="BorderThickness" Value="0"/>
             <Setter Property="Padding" Value="18,13"/>
             <Setter Property="FontWeight" Value="SemiBold"/>
@@ -74,7 +74,7 @@
                TargetType="Button"
                BasedOn="{StaticResource MainWindow_ButtonBase}">
             <Setter Property="Background" Value="Transparent"/>
-            <Setter Property="Foreground" Value="#B5C0B7"/>
+            <Setter Property="Foreground" Value="#D1C5DF"/>
             <Setter Property="HorizontalContentAlignment" Value="Left"/>
             <Setter Property="Margin" Value="0,0,0,8"/>
             <Setter Property="Padding" Value="17,15"/>
@@ -106,7 +106,7 @@
         <Style x:Key="MainWindow_ProgressBar" TargetType="ProgressBar">
             <Setter Property="Height" Value="8"/>
             <Setter Property="Background" Value="#EEF1ED"/>
-            <Setter Property="Foreground" Value="#95BD45"/>
+            <Setter Property="Foreground" Value="#AB8BCB"/>
             <Setter Property="BorderThickness" Value="0"/>
             <Setter Property="Margin" Value="0,10,0,0"/>
         </Style>
@@ -118,7 +118,7 @@
         </Style>
 
         <Style x:Key="ProductsWindow_Label" TargetType="TextBlock">
-            <Setter Property="Foreground" Value="#727B75"/>
+            <Setter Property="Foreground" Value="#80768D"/>
             <Setter Property="FontSize" Value="12"/>
             <Setter Property="Margin" Value="0,0,0,7"/>
         </Style>
@@ -132,8 +132,8 @@
         </Style>
 
         <Style x:Key="ProductsWindow_Action" TargetType="Button">
-            <Setter Property="Background" Value="#D5F478"/>
-            <Setter Property="Foreground" Value="#202720"/>
+            <Setter Property="Background" Value="#DFD0F5"/>
+            <Setter Property="Foreground" Value="#332D40"/>
             <Setter Property="BorderThickness" Value="0"/>
             <Setter Property="Padding" Value="16,12"/>
             <Setter Property="FontWeight" Value="SemiBold"/>
@@ -170,7 +170,7 @@
 
         <Style x:Key="ProductsWindow_DataGridColumnHeader" TargetType="DataGridColumnHeader">
             <Setter Property="Background" Value="#F4F6F2"/>
-            <Setter Property="Foreground" Value="#727B75"/>
+            <Setter Property="Foreground" Value="#80768D"/>
             <Setter Property="Padding" Value="12"/>
             <Setter Property="FontWeight" Value="SemiBold"/>
             <Setter Property="BorderThickness" Value="0"/>
@@ -194,16 +194,17 @@
 
         <Style x:Key="ProductsWindow_DataGridRow" TargetType="DataGridRow">
             <Setter Property="Background" Value="White"/>
-            <Setter Property="Foreground" Value="#202720"/>
+            <Setter Property="Foreground" Value="#332D40"/>
             <Setter Property="MinHeight" Value="48"/>
             <Style.Triggers>
                 <Trigger Property="IsSelected" Value="True">
                     <Setter Property="Background" Value="#EDF5DB"/>
-                    <Setter Property="Foreground" Value="#202720"/>
+                    <Setter Property="Foreground" Value="#332D40"/>
                 </Trigger>
             </Style.Triggers>
         </Style>
 
     </Application.Resources>
 </Application>
+
 

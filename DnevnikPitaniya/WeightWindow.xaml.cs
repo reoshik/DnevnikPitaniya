@@ -58,13 +58,13 @@ public partial class WeightWindow : Window
         double width = Math.Max(Chart.ActualWidth - 90, 1);
         decimal min = items.Min(x => x.Weight) - 1, max = items.Max(x => x.Weight) + 1;
         double days = Math.Max((items[^1].Date - items[0].Date).TotalDays, 1);
-        var line = new Polyline { Stroke = Brushes.OliveDrab, StrokeThickness = 2 };
+        var line = new Polyline { Stroke = Brushes.MediumPurple, StrokeThickness = 2 };
         foreach (var item in items)
         {
             double x = 40 + (item.Date - items[0].Date).TotalDays / days * width;
             double y = 175 - (double)((item.Weight - min) / (max - min)) * 150;
             line.Points.Add(new Point(x, y));
-            var dot = new Ellipse { Width = 8, Height = 8, Fill = Brushes.OliveDrab,
+            var dot = new Ellipse { Width = 8, Height = 8, Fill = Brushes.MediumPurple,
                 ToolTip = $"{item.Date:dd.MM.yyyy}: {item.Weight:0.##} кг" };
             Canvas.SetLeft(dot, x - 4); Canvas.SetTop(dot, y - 4); Chart.Children.Add(dot);
         }
@@ -79,3 +79,4 @@ public partial class WeightWindow : Window
             $"Последний вес: {items[^1].Weight:0.##} кг · Изменение: {items[^1].Weight - items[0].Weight:+0.##;-0.##;0} кг";
     }
 }
+

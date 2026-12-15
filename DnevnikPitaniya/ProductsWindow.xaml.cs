@@ -16,6 +16,10 @@ namespace DnevnikPitaniya
 
         private ProductInfo? editingProduct;
         private bool isReady;
+        private static readonly string[] Categories =
+            ["Другое", "Крупы и макароны", "Молочные продукты", "Мясо и птица",
+             "Рыба и морепродукты", "Овощи", "Фрукты и ягоды", "Яйца",
+             "Хлеб и выпечка", "Напитки", "Орехи и семена", "Сладости"];
         private readonly DiaryStore store;
 
         public ProductsWindow(ObservableCollection<ProductInfo> products, DiaryStore store)
@@ -31,9 +35,19 @@ namespace DnevnikPitaniya
 
             ProductsGrid.ItemsSource = productsView;
 
+            CategoryBox.ItemsSource = Categories;
+            CategoryFilter.ItemsSource = new[] { "Все категории" }.Concat(Categories).ToArray();
+            CategoryFilter.SelectedIndex = 0;
             isReady = true;
 
             ResetEditor();
+            UpdateCount();
+        }
+
+        private void CategoryFilter_Changed(object sender, SelectionChangedEventArgs e)
+        {
+            if (!isReady) return;
+            productsView.Refresh();
             UpdateCount();
         }
 
@@ -44,7 +58,10 @@ namespace DnevnikPitaniya
 
             string query = SearchBox.Text.Trim();
 
-            return product.Name.Contains(query, StringComparison.CurrentCultureIgnoreCase) || product.Brand.Contains(query, StringComparison.CurrentCultureIgnoreCase);
+            return (CategoryFilter.SelectedIndex <= 0 ||
+                    product.Category == CategoryFilter.SelectedItem as string) &&
+                   (product.Name.Contains(query, StringComparison.CurrentCultureIgnoreCase) ||
+                    product.Brand.Contains(query, StringComparison.CurrentCultureIgnoreCase));
         }
 
         private void SearchBox_TextChanged(
@@ -79,6 +96,7 @@ namespace DnevnikPitaniya
 
             NameBox.Text = product.Name;
             BrandBox.Text = product.Brand;
+            CategoryBox.SelectedItem = Categories.Contains(product.Category) ? product.Category : "Другое";
             PhotoUrlBox.Text = product.PhotoUrl ?? "";
             CaloriesBox.Text = Format(product.Calories);
             ProteinBox.Text = Format(product.Protein);
@@ -156,7 +174,7 @@ namespace DnevnikPitaniya
             bool isNew = editingProduct == null;
 
             var updatedProduct = new ProductInfo(
-                name, calories, protein, fat, carbs) { Brand = BrandBox.Text.Trim(), PhotoUrl = string.IsNullOrWhiteSpace(PhotoUrlBox.Text) ? null : PhotoUrlBox.Text.Trim() };
+                name, calories, protein, fat, carbs) { Category = CategoryBox.SelectedItem as string ?? "Другое", Brand = BrandBox.Text.Trim(), PhotoUrl = string.IsNullOrWhiteSpace(PhotoUrlBox.Text) ? null : PhotoUrlBox.Text.Trim() };
 
             updatedProduct.Id = editingProduct?.Id ?? 0;
             try { store.SaveProduct(updatedProduct, isNew); }
@@ -228,6 +246,7 @@ namespace DnevnikPitaniya
 
             NameBox.Clear();
             BrandBox.Clear();
+            CategoryBox.SelectedIndex = 0;
             PhotoUrlBox.Clear();
             CaloriesBox.Clear();
             ProteinBox.Clear();
@@ -283,5 +302,7 @@ namespace DnevnikPitaniya
         }
     }
 }
+
+
 
 

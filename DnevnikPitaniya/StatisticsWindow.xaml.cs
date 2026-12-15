@@ -85,7 +85,7 @@ public partial class StatisticsWindow : Window
         {
             double height = (double)day.Calories / max * 175;
             var bar = new Rectangle { Width = Math.Max(slot * 0.7, 1), Height = height,
-                Fill = Brushes.OliveDrab, ToolTip = $"{day.Date:dd.MM.yyyy}: {day.Calories:0.#} ккал" };
+                Fill = Brushes.MediumPurple, ToolTip = $"{day.Date:dd.MM.yyyy}: {day.Calories:0.#} ккал" };
             Canvas.SetLeft(bar, 55 + (day.Date - start).Days * slot);
             Canvas.SetTop(bar, 185 - height);
             Chart.Children.Add(bar);
@@ -210,5 +210,6 @@ public partial class StatisticsWindow : Window
     }
     public record DaySummary(DateTime Date, decimal Calories, decimal Protein, decimal Fat, decimal Carbs);
 }
+
 
 

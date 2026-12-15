@@ -10,6 +10,11 @@ public partial class ProfileWindow : Window
     public ProfileWindow(UserProfile profile)
     {
         InitializeComponent();
+        ManualNormBox.IsChecked = profile.CustomCalories.HasValue;
+        CustomCaloriesBox.Text = profile.Calories.ToString();
+        CustomProteinBox.Text = profile.Protein.ToString();
+        CustomFatBox.Text = profile.Fat.ToString();
+        CustomCarbsBox.Text = profile.Carbs.ToString();
         NameBox.Text = profile.Name;
         SexBox.SelectedIndex = profile.IsMale ? 1 : 0;
         AgeBox.Text = profile.Age.ToString();
@@ -53,8 +58,23 @@ public partial class ProfileWindow : Window
             }
             targetWeight = target;
         }
+        decimal? customCalories = null, customProtein = null, customFat = null, customCarbs = null;
+        if (ManualNormBox.IsChecked == true)
+        {
+            if (!ReadNumber(CustomCaloriesBox.Text, out decimal kcal) || kcal <= 0 || kcal > 20000 ||
+                !ReadNumber(CustomProteinBox.Text, out decimal protein) || protein <= 0 || protein > 2000 ||
+                !ReadNumber(CustomFatBox.Text, out decimal fat) || fat <= 0 || fat > 2000 ||
+                !ReadNumber(CustomCarbsBox.Text, out decimal carbs) || carbs <= 0 || carbs > 5000)
+            {
+                ErrorText.Text = "Введите положительные числа: калории до 20 000, белки и жиры до 2 000 г, углеводы до 5 000 г. Это технические пределы ввода, а не рекомендации.";
+                ResultText.Text = "";
+                return null;
+            }
+            customCalories = kcal; customProtein = protein; customFat = fat; customCarbs = carbs;
+        }
         return new UserProfile
         {
+            CustomCalories = customCalories, CustomProtein = customProtein, CustomFat = customFat, CustomCarbs = customCarbs,
             Name = NameBox.Text.Trim(), IsMale = SexBox.SelectedIndex == 1,
             Age = age, Height = height, Weight = weight,
             Activity = ActivityBox.SelectedIndex, Goal = GoalBox.SelectedIndex, TargetWeight = targetWeight
@@ -116,6 +136,8 @@ public partial class ProfileWindow : Window
         DialogResult = true;
     }
 }
+
+
 
 
 

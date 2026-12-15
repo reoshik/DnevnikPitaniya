@@ -10,6 +10,13 @@ public sealed class DiaryStore
         using var db = new DiaryDbContext();
         // Первая версия схемы; миграции будут добавлены при расширении модели.
         await db.Database.EnsureCreatedAsync();
+        await db.Database.ExecuteSqlRawAsync("""
+IF COL_LENGTH('dbo.Products', 'Category') IS NULL ALTER TABLE dbo.Products ADD Category nvarchar(100) NOT NULL CONSTRAINT DF_Products_Category DEFAULT N'Другое';
+IF COL_LENGTH('dbo.Profiles', 'CustomCalories') IS NULL ALTER TABLE dbo.Profiles ADD CustomCalories decimal(18,4) NULL;
+IF COL_LENGTH('dbo.Profiles', 'CustomProtein') IS NULL ALTER TABLE dbo.Profiles ADD CustomProtein decimal(18,4) NULL;
+IF COL_LENGTH('dbo.Profiles', 'CustomFat') IS NULL ALTER TABLE dbo.Profiles ADD CustomFat decimal(18,4) NULL;
+IF COL_LENGTH('dbo.Profiles', 'CustomCarbs') IS NULL ALTER TABLE dbo.Profiles ADD CustomCarbs decimal(18,4) NULL;
+""");
         var profile = await db.Profiles.OrderBy(p => p.Id).FirstOrDefaultAsync();
         if (profile == null)
         {
@@ -76,4 +83,6 @@ public sealed class DiaryStore
         db.SaveChanges();
     }
 }
+
+
 

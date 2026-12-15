@@ -330,6 +330,21 @@ namespace DnevnikPitaniya
             new StatisticsWindow(profile.Id) { Owner = this }.ShowDialog();
         }
 
+        private async void SwitchProfile_Click(object sender, RoutedEventArgs e)
+        {
+            var window = new ProfilesWindow(profile.Id) { Owner = this };
+            if (window.ShowDialog() != true || window.SelectedProfile is not { } selected) return;
+            if (!await PersistAsync(async () =>
+            {
+                var entries = await store.LoadEntriesAsync(selected.Id, selectedDate);
+                profile = selected;
+                diaryEntries.Clear();
+                foreach (var entry in entries) diaryEntries.Add(entry);
+            })) return;
+            MessageText.Text = "";
+            UpdateSummary();
+        }
+
         private async void Profile_Click(object sender, RoutedEventArgs e)
         {
             var window = new ProfileWindow(profile) { Owner = this };
@@ -352,6 +367,8 @@ namespace DnevnikPitaniya
         }
     }
 }
+
+
 
 
 

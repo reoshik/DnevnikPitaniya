@@ -5,10 +5,10 @@
         Width="1320" Height="820"
         MinWidth="1150" MinHeight="720"
         WindowStartupLocation="CenterScreen"
-        Background="#F4F5F7"
+        Background="#F7F4FA"
         FontFamily="Segoe UI"
         FontSize="14"
-        Foreground="#202720">
+        Foreground="#332D40">
 
     <Window.Resources>
         <Style TargetType="TextBlock" BasedOn="{StaticResource MainWindow_TextBlock}"/>
@@ -24,7 +24,7 @@
         </Grid.ColumnDefinitions>
 
         <!-- Навигация -->
-        <Border Background="#1E2D26">
+        <Border Background="#352B49">
             <Grid Margin="20,30,20,24">
                 <Grid.RowDefinitions>
                     <RowDefinition Height="Auto"/>
@@ -33,14 +33,14 @@
                 </Grid.RowDefinitions>
 
                 <StackPanel Margin="10,0,0,42">
-                    <Border Background="#D5F478"
+                    <Border Background="#DFD0F5"
                             CornerRadius="14"
                             Width="46" Height="46"
                             HorizontalAlignment="Left"
                             Margin="0,0,0,18">
                         <TextBlock Text="&#xE8A5;"
                                    FontFamily="Segoe MDL2 Assets"
-                                   Foreground="#1E2D26"
+                                   Foreground="#352B49"
                                    FontSize="24"
                                    HorizontalAlignment="Center"
                                    VerticalAlignment="Center"/>
@@ -53,40 +53,41 @@
 
                     <TextBlock Text="питания"
                                FontSize="25"
-                               Foreground="#D5F478"/>
+                               Foreground="#DFD0F5"/>
                 </StackPanel>
 
                 <StackPanel Grid.Row="1">
                     <TextBlock Text="МОЁ ПРОСТРАНСТВО"
-                               Foreground="#8D9E92"
+                               Foreground="#B9A6CA"
                                FontSize="10"
                                Margin="16,0,0,16"/>
 
-                    <Button Content="Дневник"
+                    <Button
                             Style="{StaticResource MainWindow_NavButton}"
-                            Background="#D5F478"
-                            Foreground="#1E2D26"
+                            Background="#DFD0F5"
+                            Foreground="#352B49"
                             FontWeight="SemiBold"
-                            Click="Diary_Click"/>
+                            Click="Diary_Click"><StackPanel Orientation="Horizontal"><TextBlock Text="&#xE8A5;" FontFamily="Segoe MDL2 Assets" Margin="0,0,12,0"/><TextBlock Text="Дневник"/></StackPanel></Button>
 
-                    <Button Content="Продукты"
+                    <Button
                             Style="{StaticResource MainWindow_NavButton}"
-                            Click="Products_Click"/>
+                            Click="Products_Click"><StackPanel Orientation="Horizontal"><TextBlock Text="&#xE719;" FontFamily="Segoe MDL2 Assets" Margin="0,0,12,0"/><TextBlock Text="Продукты"/></StackPanel></Button>
 
-                    <Button Content="История веса"
+                    <Button
                             Style="{StaticResource MainWindow_NavButton}"
-                            Click="Weight_Click"/>
+                            Click="Weight_Click"><StackPanel Orientation="Horizontal"><TextBlock Text="&#xE9D9;" FontFamily="Segoe MDL2 Assets" Margin="0,0,12,0"/><TextBlock Text="История веса"/></StackPanel></Button>
 
-                    <Button Content="Статистика"
+                    <Button
                             Style="{StaticResource MainWindow_NavButton}"
-                            Click="Statistics_Click"/>
+                            Click="Statistics_Click"><StackPanel Orientation="Horizontal"><TextBlock Text="&#xE9D2;" FontFamily="Segoe MDL2 Assets" Margin="0,0,12,0"/><TextBlock Text="Статистика"/></StackPanel></Button>
 
-                    <Button Content="Профиль"
+                    <Button
                             Style="{StaticResource MainWindow_NavButton}"
-                            Click="Profile_Click"/>
+                            Click="Profile_Click"><StackPanel Orientation="Horizontal"><TextBlock Text="&#xE77B;" FontFamily="Segoe MDL2 Assets" Margin="0,0,12,0"/><TextBlock Text="Профиль"/></StackPanel></Button>
                 </StackPanel>
 
                 <StackPanel Grid.Row="2">
+                    <Button Content="Сменить профиль" Style="{StaticResource MainWindow_NavButton}" Click="SwitchProfile_Click"/>
                     <Button Content="О программе"
                             Style="{StaticResource MainWindow_NavButton}"
                             Click="About_Click"/>
@@ -96,7 +97,7 @@
                             Margin="10,10,10,0"
                             Padding="0,20,0,0">
                         <TextBlock Text="Маленькие шаги.&#10;Большие перемены."
-                                   Foreground="#9DAEA2"
+                                   Foreground="#C5B3D5"
                                    FontSize="12"
                                    LineHeight="21"/>
                     </Border>
@@ -123,7 +124,7 @@
                                FontSize="30"
                                FontWeight="SemiBold"/>
                     <TextBlock Text="Записывай питание и двигайся к своей цели"
-                               Foreground="#727B75"
+                               Foreground="#80768D"
                                Margin="0,7,0,0"/>
                 </StackPanel>
 
@@ -160,6 +161,29 @@
                           HorizontalScrollBarVisibility="Disabled">
                 <StackPanel Margin="0,0,8,0">
 
+<Border Background="#EEE4F6" CornerRadius="20" Padding="22" Margin="0,0,0,22">
+ <Grid>
+  <Grid.ColumnDefinitions><ColumnDefinition Width="*"/><ColumnDefinition Width="180"/></Grid.ColumnDefinitions>
+  <StackPanel VerticalAlignment="Center" Margin="0,0,20,0">
+   <TextBlock Text="Забота о себе начинается с малого" FontSize="23" FontWeight="SemiBold" Foreground="#59436E"/>
+   <TextBlock Text="Любимые продукты, понятный баланс и твой собственный ритм." Foreground="#80708F" Margin="0,10,0,0"/>
+  </StackPanel>
+  <Viewbox Grid.Column="1" Height="125" AutomationProperties.Name="Иллюстрация тарелки с овощами">
+   <Canvas Width="180" Height="140">
+    <Ellipse Width="150" Height="130" Fill="#E3D2F0" Canvas.Left="15" Canvas.Top="5"/>
+    <Ellipse Width="120" Height="116" Fill="White" Canvas.Left="30" Canvas.Top="12"/>
+    <Ellipse Width="98" Height="94" Fill="#F8F1E9" Canvas.Left="41" Canvas.Top="23"/>
+    <Ellipse Width="46" Height="30" Fill="#A9BC92" Canvas.Left="53" Canvas.Top="38" RenderTransformOrigin=".5,.5"><Ellipse.RenderTransform><RotateTransform Angle="-35"/></Ellipse.RenderTransform></Ellipse>
+    <Ellipse Width="42" Height="28" Fill="#839F78" Canvas.Left="85" Canvas.Top="35" RenderTransformOrigin=".5,.5"><Ellipse.RenderTransform><RotateTransform Angle="40"/></Ellipse.RenderTransform></Ellipse>
+    <Ellipse Width="42" Height="32" Fill="#C1D0A7" Canvas.Left="49" Canvas.Top="70"/>
+    <Ellipse Width="44" Height="32" Fill="#EFB39C" Canvas.Left="85" Canvas.Top="75"/>
+    <Ellipse Width="22" Height="22" Fill="#CB887E" Canvas.Left="78" Canvas.Top="60"/>
+    <Ellipse Width="7" Height="7" Fill="#FFF1DD" Canvas.Left="85" Canvas.Top="67"/>
+    <Ellipse Width="17" Height="17" Fill="#E8CB8B" Canvas.Left="105" Canvas.Top="57"/>
+   </Canvas>
+  </Viewbox>
+ </Grid>
+</Border>
                     <!-- Главные показатели -->
                     <Grid Margin="0,0,0,22">
                         <Grid.ColumnDefinitions>
@@ -170,12 +194,12 @@
                             <ColumnDefinition Width="*"/>
                         </Grid.ColumnDefinitions>
 
-                        <Border Background="#D5F478"
+                        <Border Background="#DFD0F5"
                                 CornerRadius="20"
                                 Padding="24">
                             <StackPanel>
                                 <TextBlock Text="Осталось на день"
-                                           Foreground="#43552C"/>
+                                           Foreground="#655078"/>
                                 <TextBlock x:Name="RemainingText"
                                            Text="1900 ккал"
                                            FontSize="34"
@@ -183,7 +207,7 @@
                                            Margin="0,15,0,10"/>
                                 <TextBlock Text="До дневной нормы"
                                            FontSize="12"
-                                           Foreground="#43552C"/>
+                                           Foreground="#655078"/>
                             </StackPanel>
                         </Border>
 
@@ -191,7 +215,7 @@
                                 Style="{StaticResource MainWindow_Card}">
                             <StackPanel>
                                 <TextBlock Text="Съедено"
-                                           Foreground="#727B75"/>
+                                           Foreground="#80768D"/>
                                 <TextBlock x:Name="EatenText"
                                            Text="0 ккал"
                                            FontSize="30"
@@ -206,7 +230,7 @@
                                 Style="{StaticResource MainWindow_Card}">
                             <StackPanel>
                                 <TextBlock Text="Дневная норма"
-                                           Foreground="#727B75"/>
+                                           Foreground="#80768D"/>
                                 <TextBlock x:Name="NormText" Text="1900 ккал"
                                            FontSize="30"
                                            FontWeight="SemiBold"
@@ -238,7 +262,7 @@
                                                Text="Белки: 0 / 100 г"/>
                                     <ProgressBar x:Name="ProteinBar"
                                                  Maximum="100"
-                                                 Foreground="#95BD45"/>
+                                                 Foreground="#AB8BCB"/>
                                 </StackPanel>
 
                                 <StackPanel Grid.Column="2">
@@ -246,7 +270,7 @@
                                                Text="Жиры: 0 / 70 г"/>
                                     <ProgressBar x:Name="FatBar"
                                                  Maximum="70"
-                                                 Foreground="#DAAF77"/>
+                                                 Foreground="#E7AE96"/>
                                 </StackPanel>
 
                                 <StackPanel Grid.Column="4">
@@ -254,7 +278,7 @@
                                                Text="Углеводы: 0 / 200 г"/>
                                     <ProgressBar x:Name="CarbsBar"
                                                  Maximum="200"
-                                                 Foreground="#A59BD4"/>
+                                                 Foreground="#9BAED4"/>
                                 </StackPanel>
                             </Grid>
                         </StackPanel>
@@ -286,7 +310,7 @@
                                 </Grid>
 
                                 <ListBox x:Name="DiaryList"
-                                         MinHeight="300"
+                                         MinHeight="120"
                                          BorderThickness="0"
                                          Background="Transparent"
                                          ScrollViewer.HorizontalScrollBarVisibility="Disabled">
@@ -296,7 +320,7 @@
   <GroupStyle.HeaderTemplate>
    <DataTemplate>
     <TextBlock Text="{Binding Name}" FontSize="17" FontWeight="SemiBold"
-               Foreground="#55752C" Margin="0,16,0,8"/>
+               Foreground="#80619E" Margin="0,16,0,8"/>
    </DataTemplate>
   </GroupStyle.HeaderTemplate>
  </GroupStyle>
@@ -308,7 +332,7 @@
                                                     <Setter Property="Template">
                                                         <Setter.Value>
                                                             <ControlTemplate TargetType="ListBox">
-                                                                <Border Background="#F7F8F5"
+                                                                <Border Background="#F5F0F9"
                                                                         CornerRadius="14"
                                                                         Padding="24,55">
                                                                     <StackPanel>
@@ -323,7 +347,7 @@
                                                                                    FontWeight="SemiBold"
                                                                                    TextAlignment="Center"/>
                                                                         <TextBlock Text="Добавь первый продукт —&#10;мы посчитаем калории и БЖУ."
-                                                                                   Foreground="#727B75"
+                                                                                   Foreground="#80768D"
                                                                                    TextAlignment="Center"
                                                                                    Margin="0,10,0,0"/>
                                                                     </StackPanel>
@@ -357,15 +381,12 @@
                                                     </Grid.ColumnDefinitions>
 
                                                     <StackPanel Margin="0,0,12,0">
-                                                        <TextBlock Text="{Binding Meal}"
-                                                                   FontSize="12"
-                                                                   Foreground="#71874D"
-                                                                   Margin="0,0,0,6"/>
+                                                        
                                                         <TextBlock Text="{Binding Product}"
                                                                    FontSize="15"
                                                                    FontWeight="SemiBold"/>
                                                         <TextBlock Text="{Binding Details}"
-                                                                   Foreground="#727B75"
+                                                                   Foreground="#80768D"
                                                                    FontSize="12"
                                                                    Margin="0,6,0,0"/>
                                                     </StackPanel>
@@ -380,8 +401,12 @@
                                     </ListBox.ItemTemplate>
                                 </ListBox>
 <WrapPanel Margin="0,12,0,0">
- <Button Content="Изменить массу" Padding="12,8" Margin="0,0,8,8" Click="EditEntry_Click"/>
- <Button Content="Удалить запись" Padding="12,8" Margin="0,0,0,8" Click="DeleteEntry_Click"/>
+ <Button Content="Изменить массу" Style="{StaticResource MainWindow_ButtonBase}"
+        Background="#EEE6F6" Foreground="#655078" Padding="14,10" Margin="0,0,10,8"
+        Click="EditEntry_Click"/>
+ <Button Content="Удалить запись" Style="{StaticResource MainWindow_ButtonBase}"
+        Background="#F8E9E7" Foreground="#A45E65" Padding="14,10" Margin="0,0,0,8"
+        Click="DeleteEntry_Click"/>
 </WrapPanel>
                             </StackPanel>
                         </Border>
@@ -411,7 +436,7 @@
                         <ColumnDefinition Width="44"/>
                         <ColumnDefinition Width="*"/>
                     </Grid.ColumnDefinitions>
-                    <Border Width="38" Height="38" Background="#EDF0EA" CornerRadius="6">
+                    <Border Width="38" Height="38" Background="#EEE7F5" CornerRadius="6">
                         <Grid>
                             <TextBlock Text="Фото" FontSize="10" HorizontalAlignment="Center" VerticalAlignment="Center"/>
                             <Image Source="{Binding PhotoUrl}" Stretch="Uniform"/>
@@ -419,7 +444,7 @@
                     </Border>
                     <StackPanel Grid.Column="1" Margin="8,0,0,0">
                         <TextBlock Text="{Binding Name}" FontWeight="SemiBold"/>
-                        <TextBlock Text="{Binding Brand}" Foreground="#727B75" FontSize="12"/>
+                        <TextBlock Text="{Binding Brand}" Foreground="#80768D" FontSize="12"/>
                         <TextBlock Text="{Binding Calories, StringFormat={}{0:0.#} ккал / 100 г}" FontSize="12"/>
                     </StackPanel>
                 </Grid>
@@ -449,7 +474,7 @@
                                         Click="AddProduct_Click"/>
 
                                 <TextBlock x:Name="MessageText"
-                                           Foreground="#55752C"
+                                           Foreground="#80619E"
                                            FontSize="12"
                                            Margin="0,12,0,0"
                                            AutomationProperties.LiveSetting="Polite"/>
@@ -461,6 +486,10 @@
         </Grid>
     </Grid>
 </Window>
+
+
+
+
 
 
 

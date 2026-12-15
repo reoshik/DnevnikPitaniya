@@ -5,8 +5,8 @@
         Width="1240" Height="720"
         MinWidth="1150" MinHeight="650"
         WindowStartupLocation="CenterOwner"
-        Background="#F4F5F7"
-        Foreground="#202720"
+        Background="#F7F4FA"
+        Foreground="#332D40"
         FontFamily="Segoe UI"
         FontSize="14">
 
@@ -35,7 +35,7 @@
                            FontSize="28"
                            FontWeight="SemiBold"/>
                 <TextBlock Text="Пищевая ценность указана на 100 г продукта"
-                           Foreground="#727B75"
+                           Foreground="#80768D"
                            Margin="0,7,0,0"/>
             </StackPanel>
 
@@ -68,10 +68,11 @@
                     <TextBlock Text="Поиск по названию"
                                Style="{StaticResource ProductsWindow_Label}"/>
 
-                    <TextBox x:Name="SearchBox"
-                             Grid.Row="1"
-                             Margin="0,0,0,18"
-                             TextChanged="SearchBox_TextChanged"/>
+                    <StackPanel Grid.Row="1" Margin="0,0,0,18">
+ <TextBox x:Name="SearchBox" TextChanged="SearchBox_TextChanged" Margin="0,0,0,10"/>
+ <ComboBox x:Name="CategoryFilter" MinHeight="36" SelectionChanged="CategoryFilter_Changed"
+           ToolTip="Категория продуктов"/>
+</StackPanel>
 
                     <DataGrid x:Name="ProductsGrid"
                               Grid.Row="2"
@@ -122,7 +123,7 @@
 
                     <TextBlock x:Name="CountText"
                                Grid.Row="3"
-                               Foreground="#727B75"
+                               Foreground="#80768D"
                                FontSize="12"
                                Margin="0,15,0,0"/>
                 </Grid>
@@ -147,6 +148,8 @@
                                  Margin="0,0,0,16"/>
 <TextBlock Text="Бренд / производитель" Style="{StaticResource ProductsWindow_Label}"/>
 <TextBox x:Name="BrandBox" Margin="0,0,0,16"/>
+<TextBlock Text="Категория" Style="{StaticResource ProductsWindow_Label}"/>
+<ComboBox x:Name="CategoryBox" MinHeight="38" Margin="0,0,0,16"/>
 <TextBlock Text="HTTPS-ссылка на фото (необязательно)" Style="{StaticResource ProductsWindow_Label}"/>
 <TextBox x:Name="PhotoUrlBox" Margin="0,0,0,16"/>
 
@@ -187,7 +190,7 @@
                         <TextBlock x:Name="StatusText"
                                    FontSize="12"
                                    Margin="0,15,0,0"
-                                   Foreground="#55752C"
+                                   Foreground="#80619E"
                                    AutomationProperties.LiveSetting="Polite"/>
                     </StackPanel>
                 </ScrollViewer>
@@ -195,4 +198,6 @@
         </Grid>
     </Grid>
 </Window>
+
+
 
