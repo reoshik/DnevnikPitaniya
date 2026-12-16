@@ -6,6 +6,8 @@ namespace DnevnikPitaniya;
 
 public sealed class DiaryDbContext : DbContext
 {
+    public DiaryDbContext() { }
+    public DiaryDbContext(DbContextOptions<DiaryDbContext> options) : base(options) { }
     public DbSet<UserProfile> Profiles => Set<UserProfile>();
     public DbSet<ProductInfo> Products => Set<ProductInfo>();
     public DbSet<DiaryEntry> Entries => Set<DiaryEntry>();
@@ -13,6 +15,7 @@ public sealed class DiaryDbContext : DbContext
     public DbSet<WeightMeasurement> Measurements => Set<WeightMeasurement>();
     protected override void OnConfiguring(DbContextOptionsBuilder options)
     {
+        if (options.IsConfigured) return;
         using var settings = JsonDocument.Parse(File.ReadAllText(
             Path.Combine(AppContext.BaseDirectory, "database.json")));
         options.UseSqlServer(settings.RootElement.GetProperty("ConnectionString").GetString());
@@ -20,6 +23,8 @@ public sealed class DiaryDbContext : DbContext
 
     protected override void OnModelCreating(ModelBuilder model)
     {
+        model.Entity<UserProfile>().Property(p => p.PasswordHash).HasMaxLength(512);
+        model.Entity<ProductInfo>().Ignore(p => p.DisplayName);
         model.Entity<UserProfile>().Ignore(p => p.GoalText).Ignore(p => p.Calories)
             .Ignore(p => p.Protein).Ignore(p => p.Fat).Ignore(p => p.Carbs);
         model.Entity<DiaryEntry>().Ignore(e => e.Details).Ignore(e => e.CaloriesText);
@@ -38,4 +43,3 @@ public sealed class DiaryDbContext : DbContext
                 }
     }
 }
-

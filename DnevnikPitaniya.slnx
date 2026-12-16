@@ -1,4 +1,5 @@
 <Solution>
   <Folder Name="/Images/" />
   <Project Path="DnevnikPitaniya/DnevnikPitaniya.csproj" />
+  <Project Path="DnevnikPitaniya.Checks/DnevnikPitaniya.Checks.csproj" />
 </Solution>

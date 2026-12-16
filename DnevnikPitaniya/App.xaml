@@ -4,6 +4,8 @@
              xmlns:local="clr-namespace:DnevnikPitaniya"
              StartupUri="MainWindow.xaml">
     <Application.Resources>
+        <local:EnergyDisplayConverter x:Key="EnergyDisplay"/>
+        <local:MealSummaryConverter x:Key="MealSummary"/>
 
         <Style x:Key="MainWindow_TextBlock" TargetType="TextBlock">
             <Setter Property="TextWrapping" Value="Wrap"/>
@@ -206,5 +208,3 @@
 
     </Application.Resources>
 </Application>
-
-

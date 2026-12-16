@@ -7,6 +7,7 @@ namespace DnevnikPitaniya;
         public string Brand { get; set; } = "";
         public string? PhotoUrl { get; set; }
         public string Name { get; set; }
+        public string DisplayName => string.IsNullOrWhiteSpace(Brand) ? Name : Name + " · " + Brand;
         public decimal Calories { get; set; }
         public decimal Protein { get; set; }
         public decimal Fat { get; set; }
@@ -26,5 +27,3 @@ namespace DnevnikPitaniya;
             Carbs = carbs;
         }
     }
-
-

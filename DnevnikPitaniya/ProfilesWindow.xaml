@@ -3,18 +3,18 @@
  xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
  Title="Профили" Width="520" Height="510" WindowStartupLocation="CenterOwner"
  Background="#F7F4FA" FontFamily="Segoe UI" FontSize="14">
- <Grid Margin="24">
+ <Grid Margin="24" IsEnabled="{Binding IsAvailable}">
   <Grid.RowDefinitions><RowDefinition Height="Auto"/><RowDefinition Height="*"/><RowDefinition Height="Auto"/></Grid.RowDefinitions>
   <StackPanel><TextBlock Text="Локальные профили" FontSize="24" FontWeight="SemiBold"/>
    <TextBlock Text="У каждого профиля свой дневник и история веса." TextWrapping="Wrap" Margin="0,8,0,18"/></StackPanel>
-  <ListBox x:Name="ProfilesList" Grid.Row="1" DisplayMemberPath="Name"/>
+  <ListBox x:Name="ProfilesList" ItemsSource="{Binding Profiles}" SelectedItem="{Binding SelectedItem, Mode=TwoWay}" Grid.Row="1" DisplayMemberPath="Name"/>
   <StackPanel Grid.Row="2" Margin="0,16,0,0">
    <WrapPanel>
-    <Button Content="Выбрать" Click="Select_Click" Style="{StaticResource MainWindow_ButtonBase}" Margin="0,0,8,8"/>
-    <Button Content="Создать" Click="Create_Click" Padding="12" Margin="0,0,8,8"/>
-    <Button Content="Удалить" Click="Delete_Click" Padding="12" Margin="0,0,0,8"/>
+    <Button Content="Выбрать" Command="{Binding SelectCommand}" Style="{StaticResource MainWindow_ButtonBase}" Margin="0,0,8,8"/>
+    <Button Content="Создать" Command="{Binding CreateCommand}" Padding="12" Margin="0,0,8,8"/>
+    <Button Content="Удалить" Command="{Binding DeleteCommand}" Padding="12" Margin="0,0,0,8"/>
    </WrapPanel>
-   <TextBlock x:Name="StatusText" TextWrapping="Wrap" Foreground="Firebrick"/>
+   <TextBlock x:Name="StatusText" Text="{Binding Status}" AutomationProperties.LiveSetting="Polite" TextWrapping="Wrap" Foreground="Firebrick"/>
   </StackPanel>
  </Grid>
 </Window>

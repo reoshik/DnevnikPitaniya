@@ -1,0 +1,46 @@
+<Window x:Class="DnevnikPitaniya.OnlineProductsWindow"
+ xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+ xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+ Title="Продукты из интернета" Width="850" Height="650" MinWidth="620" MinHeight="450"
+ Background="#F7F4FA" FontFamily="Segoe UI" FontSize="14" WindowStartupLocation="CenterOwner">
+ <Grid Margin="26">
+  <Grid.RowDefinitions><RowDefinition Height="Auto"/><RowDefinition Height="Auto"/><RowDefinition Height="*"/><RowDefinition Height="Auto"/></Grid.RowDefinitions>
+  <StackPanel>
+   <TextBlock Text="Найти любимый продукт" FontSize="25" FontWeight="SemiBold"/>
+   <TextBlock Text="Название, бренд и фото из Open Food Facts. Перед сохранением сверьте КБЖУ с упаковкой."
+              TextWrapping="Wrap" Foreground="#80768D" Margin="0,8,0,18"/>
+  </StackPanel>
+  <DockPanel Grid.Row="1" Margin="0,0,0,16" IsEnabled="{Binding IsAvailable}">
+   <Button DockPanel.Dock="Right" Content="Найти" IsDefault="True" Command="{Binding SearchCommand}"
+           Style="{StaticResource MainWindow_ButtonBase}" Margin="10,0,0,0"/>
+   <TextBox Text="{Binding Query, UpdateSourceTrigger=PropertyChanged}" MaxLength="80" ToolTip="Название или бренд"
+            Style="{StaticResource MainWindow_TextBox}"/>
+  </DockPanel>
+  <ListBox Grid.Row="2" ItemsSource="{Binding Results}" SelectedItem="{Binding SelectedProduct, Mode=TwoWay}"
+           IsEnabled="{Binding IsAvailable}" ScrollViewer.HorizontalScrollBarVisibility="Disabled"
+           BorderThickness="0" Background="White">
+   <ListBox.ItemContainerStyle><Style TargetType="ListBoxItem"><Setter Property="HorizontalContentAlignment" Value="Stretch"/></Style></ListBox.ItemContainerStyle>
+   <ListBox.ItemTemplate><DataTemplate>
+    <Grid Margin="10"><Grid.ColumnDefinitions><ColumnDefinition Width="70"/><ColumnDefinition Width="*"/></Grid.ColumnDefinitions>
+     <Border Background="#EEE7F5" CornerRadius="10" Width="60" Height="60"><Grid>
+      <TextBlock Text="Фото" Foreground="#80768D" HorizontalAlignment="Center" VerticalAlignment="Center"/>
+      <Image Source="{Binding PhotoUrl}" Stretch="Uniform"/>
+     </Grid></Border>
+     <StackPanel Grid.Column="1" Margin="14,0,0,0">
+      <TextBlock Text="{Binding Name}" FontWeight="SemiBold" TextWrapping="Wrap"/>
+      <TextBlock Text="{Binding Brand}" Foreground="#80768D" TextWrapping="Wrap" Margin="0,4,0,4"/>
+      <TextBlock Text="{Binding Calories, Converter={StaticResource EnergyDisplay}, ConverterParameter=per100}"/>
+      <TextBlock Foreground="#80768D"><Run Text="Б: "/><Run Text="{Binding Protein, Mode=OneWay}"/><Run Text=" г   Ж: "/><Run Text="{Binding Fat, Mode=OneWay}"/><Run Text=" г   У: "/><Run Text="{Binding Carbs, Mode=OneWay}"/><Run Text=" г"/></TextBlock>
+     </StackPanel>
+    </Grid>
+   </DataTemplate></ListBox.ItemTemplate>
+  </ListBox>
+  <StackPanel Grid.Row="3" Margin="0,14,0,0">
+   <TextBlock Text="{Binding Status}" TextWrapping="Wrap" Foreground="#655078" AutomationProperties.LiveSetting="Polite" Margin="0,0,0,12"/>
+   <TextBlock TextWrapping="Wrap" FontSize="11" Foreground="#80768D" Margin="0,0,0,12">
+    Источник: Open Food Facts (openfoodfacts.org). База: ODbL; фото: CC BY-SA. Запрос поиска отправляется сервису только по кнопке «Найти».
+   </TextBlock>
+   <Button Content="Использовать данные" Command="{Binding UseCommand}" Style="{StaticResource MainWindow_ButtonBase}"/>
+  </StackPanel>
+ </Grid>
+</Window>

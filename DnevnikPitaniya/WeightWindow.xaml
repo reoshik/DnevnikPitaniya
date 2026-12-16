@@ -4,31 +4,31 @@
  Title="История веса" Width="850" Height="720" MinWidth="650" MinHeight="580"
  Background="#F7F4FA" FontFamily="Segoe UI" FontSize="14" WindowStartupLocation="CenterOwner">
  <ScrollViewer VerticalScrollBarVisibility="Auto">
- <StackPanel Margin="28">
+ <StackPanel Margin="28" IsEnabled="{Binding IsAvailable}">
   <TextBlock Text="История веса" FontSize="28" FontWeight="SemiBold"/>
   <TextBlock Text="Фиксируй измерения и наблюдай за изменениями" Margin="0,8,0,20"/>
   <Border Style="{StaticResource MainWindow_Card}">
    <StackPanel>
     <WrapPanel>
      <StackPanel Margin="0,0,18,12"><TextBlock Text="Дата" Margin="0,0,0,8"/>
-      <DatePicker x:Name="DateBox" Width="160"/></StackPanel>
+      <DatePicker x:Name="DateBox" SelectedDate="{Binding Date, Mode=TwoWay}" DisplayDateEnd="{Binding Today, Mode=OneWay}" Width="160"/></StackPanel>
      <StackPanel Margin="0,0,18,12"><TextBlock Text="Вес, кг" Margin="0,0,0,8"/>
-      <TextBox x:Name="WeightBox" Width="120" Padding="8"/></StackPanel>
+      <TextBox x:Name="WeightBox" Text="{Binding WeightText, UpdateSourceTrigger=PropertyChanged}" Width="120" Padding="8"/></StackPanel>
      <Button Content="Сохранить" VerticalAlignment="Bottom" Margin="0,0,0,12"
-             Style="{StaticResource MainWindow_ButtonBase}" Click="Save_Click"/>
+             Style="{StaticResource MainWindow_ButtonBase}" Command="{Binding SaveCommand}"/>
     </WrapPanel>
     <TextBlock Text="Повторное сохранение за ту же дату обновит измерение." Foreground="#80768D"/>
-    <TextBlock x:Name="StatusText" Margin="0,10,0,0" TextWrapping="Wrap" AutomationProperties.LiveSetting="Polite"/>
+    <TextBlock x:Name="StatusText" Text="{Binding Status}" Margin="0,10,0,0" TextWrapping="Wrap" AutomationProperties.LiveSetting="Polite"/>
    </StackPanel>
   </Border>
   <Border Style="{StaticResource MainWindow_Card}" Margin="0,18,0,18">
    <StackPanel>
     <TextBlock Text="Динамика веса, кг" FontSize="18" FontWeight="SemiBold"/>
     <Canvas x:Name="Chart" Height="210" Margin="0,15,0,0" SizeChanged="Chart_SizeChanged"/>
-    <TextBlock x:Name="ChartCaption" TextWrapping="Wrap"/>
+    <TextBlock x:Name="ChartCaption" Text="{Binding Caption}" TextWrapping="Wrap"/>
    </StackPanel>
   </Border>
-  <DataGrid x:Name="HistoryGrid" AutoGenerateColumns="False" IsReadOnly="True"
+  <DataGrid x:Name="HistoryGrid" ItemsSource="{Binding History}" SelectedItem="{Binding SelectedItem, Mode=TwoWay}" AutoGenerateColumns="False" IsReadOnly="True"
             CanUserAddRows="False" SelectionMode="Single" HeadersVisibility="Column"
             MinHeight="120" MaxHeight="230">
    <DataGrid.Columns>
@@ -36,8 +36,7 @@
     <DataGridTextColumn Header="Вес, кг" Binding="{Binding Weight, StringFormat={}{0:0.##}}" Width="*"/>
    </DataGrid.Columns>
   </DataGrid>
-  <Button Content="Удалить выбранное измерение" Padding="12" Margin="0,12,0,0" Click="Delete_Click"/>
+  <Button Content="Удалить выбранное измерение" Padding="12" Margin="0,12,0,0" Command="{Binding DeleteCommand}"/>
  </StackPanel>
  </ScrollViewer>
 </Window>
-

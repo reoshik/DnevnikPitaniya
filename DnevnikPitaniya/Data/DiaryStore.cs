@@ -2,22 +2,16 @@ using Microsoft.EntityFrameworkCore;
 
 namespace DnevnikPitaniya;
 
-public sealed class DiaryStore
+public sealed class DiaryStore : IDiaryRepository, IProductRepository
 {
-    public async Task<(UserProfile Profile, List<ProductInfo> Products, List<DiaryEntry> Entries)>
+    public async Task<(UserProfile Profile, List<ProductInfo> Products, List<DiaryEntry> Entries, bool IsNew)>
         LoadAsync(IEnumerable<ProductInfo> initialProducts)
     {
         using var db = new DiaryDbContext();
-        // Первая версия схемы; миграции будут добавлены при расширении модели.
-        await db.Database.EnsureCreatedAsync();
-        await db.Database.ExecuteSqlRawAsync("""
-IF COL_LENGTH('dbo.Products', 'Category') IS NULL ALTER TABLE dbo.Products ADD Category nvarchar(100) NOT NULL CONSTRAINT DF_Products_Category DEFAULT N'Другое';
-IF COL_LENGTH('dbo.Profiles', 'CustomCalories') IS NULL ALTER TABLE dbo.Profiles ADD CustomCalories decimal(18,4) NULL;
-IF COL_LENGTH('dbo.Profiles', 'CustomProtein') IS NULL ALTER TABLE dbo.Profiles ADD CustomProtein decimal(18,4) NULL;
-IF COL_LENGTH('dbo.Profiles', 'CustomFat') IS NULL ALTER TABLE dbo.Profiles ADD CustomFat decimal(18,4) NULL;
-IF COL_LENGTH('dbo.Profiles', 'CustomCarbs') IS NULL ALTER TABLE dbo.Profiles ADD CustomCarbs decimal(18,4) NULL;
-""");
-        var profile = await db.Profiles.OrderBy(p => p.Id).FirstOrDefaultAsync();
+        await db.Database.MigrateAsync();
+        var profile = await db.Profiles.FirstOrDefaultAsync(p => p.Id == AppSettings.Current.ActiveProfileId)
+            ?? await db.Profiles.OrderBy(p => p.Id).FirstOrDefaultAsync();
+        bool isNew = profile == null;
         if (profile == null)
         {
             profile = new UserProfile();
@@ -25,10 +19,18 @@ IF COL_LENGTH('dbo.Profiles', 'CustomCarbs') IS NULL ALTER TABLE dbo.Profiles AD
             db.Products.AddRange(initialProducts);
             await db.SaveChangesAsync();
         }
-        DateTime today = DateTime.Today;
+        DateTime today = DateTime.Today, tomorrow = DateTime.Today.AddDays(1);
         return (profile, await db.Products.AsNoTracking().OrderBy(p => p.Name).ToListAsync(),
             await db.Entries.AsNoTracking()
-                .Where(e => e.UserProfileId == profile.Id && e.Date == today).ToListAsync());
+                .Where(e => e.UserProfileId == profile.Id && e.Date >= today && e.Date < tomorrow).ToListAsync(), isNew);
+    }
+
+    public async Task SavePasswordAsync(int profileId, string? hash)
+    {
+        using var db = new DiaryDbContext();
+        int count = await db.Profiles.Where(p => p.Id == profileId)
+            .ExecuteUpdateAsync(p => p.SetProperty(x => x.PasswordHash, hash));
+        if (count != 1) throw new InvalidOperationException("Профиль не найден.");
     }
 
     public async Task<List<DiaryEntry>> LoadEntriesAsync(int profileId, DateTime date)
@@ -68,21 +70,18 @@ IF COL_LENGTH('dbo.Profiles', 'CustomCarbs') IS NULL ALTER TABLE dbo.Profiles AD
         await db.SaveChangesAsync();
     }
 
-    public void SaveProduct(ProductInfo product, bool isNew)
+    public async Task SaveProductAsync(ProductInfo product, bool isNew)
     {
         using var db = new DiaryDbContext();
         if (isNew) db.Products.Add(product);
         else db.Products.Update(product);
-        db.SaveChanges();
+        await db.SaveChangesAsync();
     }
 
-    public void DeleteProduct(ProductInfo product)
+    public async Task DeleteProductAsync(ProductInfo product)
     {
         using var db = new DiaryDbContext();
         db.Products.Remove(product);
-        db.SaveChanges();
+        await db.SaveChangesAsync();
     }
 }
-
-
-

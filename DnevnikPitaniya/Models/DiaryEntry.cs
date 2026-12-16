@@ -28,8 +28,7 @@ namespace DnevnikPitaniya;
         {
             get
             {
-                return Calories.ToString("0") + " ккал";
+                return EnergyUnits.Format(Calories);
             }
         }
     }
-
