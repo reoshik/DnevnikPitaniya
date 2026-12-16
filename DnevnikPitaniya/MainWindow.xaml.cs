@@ -7,13 +7,19 @@ namespace DnevnikPitaniya
     {
         private readonly DiaryStore store = new();
         private readonly DiaryViewModel viewModel;
+        private readonly UserProfile? authenticatedProfile;
+        private readonly bool setupProfile;
         private UserProfile profile { get => viewModel.Profile; set => viewModel.Profile = value; }
         private ObservableCollection<ProductInfo> products => viewModel.Products;
         private void UpdateSummary() => viewModel.RefreshSummary();
         private Task<bool> PersistAsync(Func<Task> action) => viewModel.RunAsync(action);
 
-        public MainWindow()
+        public MainWindow() : this(null, false) { }
+
+        public MainWindow(UserProfile? authenticatedProfile, bool setupProfile = false)
         {
+            this.authenticatedProfile = authenticatedProfile;
+            this.setupProfile = setupProfile;
             InitializeComponent();
             WindowSizing.FitToWorkArea(this);
             viewModel = new DiaryViewModel(store, new DiaryDialogs(this));
@@ -28,8 +34,8 @@ namespace DnevnikPitaniya
             try
             {
                 var data = await store.LoadAsync(InitialProducts.Create());
-                UserProfile selected = data.Profile;
-                while (!PasswordDialog.Authorize(this, selected))
+                UserProfile selected = authenticatedProfile ?? data.Profile;
+                while (authenticatedProfile == null && !PasswordDialog.Authorize(this, selected))
                 {
                     var chooser = new ProfilesWindow(selected.Id) { Owner = this };
                     if (chooser.ShowDialog() != true || chooser.SelectedProfile == null) { Close(); return; }
@@ -41,7 +47,7 @@ namespace DnevnikPitaniya
                 AppSettings.Current.ActiveProfileId = selected.Id;
                 try { AppSettings.Current.Save(); }
                 catch (Exception ex) { viewModel.Message = "Не удалось запомнить профиль: " + ex.Message; }
-                if (data.IsNew)
+                if (data.IsNew || setupProfile)
                 {
                     var editor = new ProfileWindow(selected) { Owner = this, Title = "Первичная настройка профиля" };
                     if (editor.ShowDialog() == true && editor.SavedProfile is { } saved)

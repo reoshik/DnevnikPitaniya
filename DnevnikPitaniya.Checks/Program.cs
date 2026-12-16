@@ -75,6 +75,7 @@ using (var db = new DiaryDbContext(new DbContextOptionsBuilder<DiaryDbContext>()
         throw new Exception("Unsafe or incomplete initial migration script");
     Console.WriteLine("PASS non-destructive migration script for new and legacy databases"); passed++;
 }
+passed += await AuthenticationChecks.RunAsync();
 passed += await BackupChecks.RunAsync();
 passed += await SearchConnectionChecks.RunAsync();
 passed += DiaryViewModelChecks.Run();

@@ -1,0 +1,39 @@
+<Window x:Class="DnevnikPitaniya.LoginWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:local="clr-namespace:DnevnikPitaniya"
+        Title="Дневник питания — вход" Width="1020" Height="700" MinWidth="720" MinHeight="540"
+        WindowStartupLocation="CenterScreen" Background="#F7F4FA" FontFamily="Segoe UI" FontSize="14">
+    <Grid Margin="24">
+        <Grid.ColumnDefinitions><ColumnDefinition Width="0.95*"/><ColumnDefinition Width="24"/><ColumnDefinition Width="1.05*"/></Grid.ColumnDefinitions>
+        <local:AuthArtwork/>
+        <Border Grid.Column="2" Background="White" CornerRadius="22" Padding="30">
+            <ScrollViewer VerticalScrollBarVisibility="Auto" HorizontalScrollBarVisibility="Disabled">
+                <StackPanel VerticalAlignment="Center">
+                    <TextBlock Text="С возвращением!" FontSize="30" FontWeight="SemiBold" Foreground="#352B46" TextWrapping="Wrap"/>
+                    <TextBlock Text="Войди в свой дневник питания" Foreground="#80768D" Margin="0,10,0,28" TextWrapping="Wrap"/>
+                    <StackPanel x:Name="Form">
+                        <TextBlock Text="Имя пользователя" Margin="0,0,0,7"/>
+                        <TextBox x:Name="NameInput" MaxLength="80" Style="{StaticResource MainWindow_TextBox}"
+                                 AutomationProperties.Name="Имя пользователя"/>
+                        <TextBlock Text="Пароль" Margin="0,20,0,7"/>
+                        <PasswordBox x:Name="PasswordInput" MinHeight="44" Padding="12,9" MaxLength="128"
+                                     Background="#F7F8FA" BorderBrush="#E0E5E1" AutomationProperties.Name="Пароль"/>
+                        <Button Content="Забыли пароль?" HorizontalAlignment="Right" Margin="0,10,0,14"
+                                Background="Transparent" Foreground="#775294" BorderThickness="0" Cursor="Hand"
+                                Padding="5" Click="ForgotPassword_Click"/>
+                        <TextBlock x:Name="ErrorText" Foreground="#AF354F" TextWrapping="Wrap" Margin="0,0,0,12"/>
+                        <Button x:Name="SignInButton" Content="Войти" IsDefault="True"
+                                Style="{StaticResource MainWindow_ButtonBase}" Click="SignIn_Click"/>
+                        <TextBlock HorizontalAlignment="Center" Foreground="#80768D" Margin="0,24,0,8" TextWrapping="Wrap">
+                            <Run Text="Нет аккаунта? "/><Hyperlink Click="Register_Click" Foreground="#775294">Зарегистрироваться</Hyperlink>
+                        </TextBlock>
+                    </StackPanel>
+                    <TextBlock x:Name="LoadingText" Text="Подключаем локальную базу…" Foreground="#80768D" Margin="0,15,0,0" TextWrapping="Wrap"/>
+                    <Button x:Name="RetryButton" Content="Повторить подключение" Visibility="Collapsed" Margin="0,10,0,0"
+                            Style="{StaticResource MainWindow_ButtonBase}" Click="Retry_Click"/>
+                </StackPanel>
+            </ScrollViewer>
+        </Border>
+    </Grid>
+</Window>

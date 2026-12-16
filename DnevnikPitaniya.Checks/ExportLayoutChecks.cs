@@ -75,10 +75,17 @@ internal static class ExportLayoutChecks
         foreach (var window in new Window[] {
             new MainWindow(), new ProfileWindow(new UserProfile()), new ProductsWindow([], new DummyProducts()),
             new WeightWindow(1), new StatisticsWindow(1), new ProfilesWindow(1), new SettingsWindow(),
-            new OnlineProductsWindow(), new EntryEditorWindow(new DiaryEntry { Mass = 100, Meal = "Обед", Product = "Йогурт" }, InitialProducts.Create()) })
+            new OnlineProductsWindow(), new LoginWindow(), new RegistrationWindow(new LocalAuthentication(new ProfilesStore())),
+            new EntryEditorWindow(new DiaryEntry { Mass = 100, Meal = "Обед", Product = "Йогурт" }, InitialProducts.Create()) })
         {
             // Окна не показываются, событие Loaded и запросы в базу не запускаются.
             WindowSizing.Fit(window, 1280, 680);
+            if (window is LoginWindow login)
+            {
+                ((TextBox)login.FindName("NameInput")).Text = "Яна";
+                ((StackPanel)login.FindName("Form")).IsEnabled = true;
+                ((TextBlock)login.FindName("LoadingText")).Text = "";
+            }
             if (window.DataContext is DiaryViewModel diary)
             {
                 diary.Initialize(new UserProfile { Name = "Анна" }, InitialProducts.Create(), [
