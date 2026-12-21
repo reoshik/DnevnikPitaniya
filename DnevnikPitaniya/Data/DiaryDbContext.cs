@@ -16,8 +16,15 @@ public sealed class DiaryDbContext : DbContext
     protected override void OnConfiguring(DbContextOptionsBuilder options)
     {
         if (options.IsConfigured) return;
-        using var settings = JsonDocument.Parse(File.ReadAllText(
-            Path.Combine(AppContext.BaseDirectory, "database.json")));
+        string path = Path.Combine(AppContext.BaseDirectory, "database.json");
+        // Внешний файл позволяет переопределить подключение. Для одиночного EXE
+        // стандартная конфигурация входит в ресурсы сборки.
+        using Stream source = File.Exists(path)
+            ? File.OpenRead(path)
+            : typeof(DiaryDbContext).Assembly.GetManifestResourceStream(
+                "DnevnikPitaniya.DefaultDatabase.json")
+                ?? throw new FileNotFoundException("Не найдены настройки подключения к базе данных.");
+        using var settings = JsonDocument.Parse(source);
         options.UseSqlServer(settings.RootElement.GetProperty("ConnectionString").GetString());
     }
 

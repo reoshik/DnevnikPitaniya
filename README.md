@@ -2,6 +2,21 @@
 
 Настольное приложение для Windows: C#, WPF, .NET 10, Entity Framework Core и SQL Server LocalDB.
 
+## Готовый EXE
+
+[Скачать выпуск v1.0.0](https://github.com/reoshik/DnevnikPitaniya/releases/tag/v1.0.0).
+Выпуск содержит одиночный `DnevnikPitaniya.exe` для Windows x64 со встроенной средой .NET.
+Требуется отдельно установленный SQL Server LocalDB. Инструкция: [RELEASE-WINDOWS.md](RELEASE-WINDOWS.md).
+Стандартная конфигурация базы встроена в EXE; внешний `database.json` необязателен и позволяет переопределить подключение.
+
+Повторная сборка одиночного EXE:
+
+```powershell
+dotnet publish DnevnikPitaniya/DnevnikPitaniya.csproj -p:PublishProfile=WindowsSingleFile -c Release -o release
+```
+
+Проект xUnit проверяется командой `dotnet test`.
+
 ## Запуск
 
 Откройте `DnevnikPitaniya.slnx` в Visual Studio и запустите проект `DnevnikPitaniya`.
